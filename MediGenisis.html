@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediGenisis - Advanced Medical Intelligence System</title>
+    <style>
+        /* Dark Theme CSS - Enhanced for Professional Look */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+            color: #e0e0e0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        header {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+            position: relative;
+            border-bottom: 2px solid #00d4ff;
+        }
+        h1 {
+            margin: 0;
+            font-size: 2.8em;
+            color: #00d4ff;
+            text-shadow: 0 0 15px #00d4ff, 0 0 30px #00d4ff;
+            letter-spacing: 3px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        @keyframes glow {
+            from { text-shadow: 0 0 15px #00d4ff, 0 0 30px #00d4ff; }
+            to { text-shadow: 0 0 20px #00d4ff, 0 0 40px #00d4ff; }
+        }
+        .subtitle {
+            color: #a0a0a0;
+            font-size: 1.2em;
+            margin-top: 8px;
+            font-style: italic;
+        }
+        .toolbox-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 10px 15px;
+            background: linear-gradient(135deg, #333, #444);
+            color: #e0e0e0;
+            border: 1px solid #00d4ff;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9em;
+            display: none; /* Hidden on desktop */
+        }
+        .toolbox-toggle:hover {
+            background: linear-gradient(135deg, #00d4ff, #0099cc);
+            color: #0a0a0a;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 212, 255, 0.3);
+        }
+        .main-container {
+            display: flex;
+            max-width: 1400px;
+            margin: 20px auto;
+            gap: 20px;
+            padding: 0 20px;
+        }
+        .sidebar {
+            width: 300px;
+            background-color: #1a1a1a;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.1);
+            padding: 20px;
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+            transition: transform 0.3s ease;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .sidebar.hidden {
+            transform: translateX(-100%);
+        }
+        .sidebar h2 {
+            color: #00d4ff;
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        .toolbox {
+            list-style: none;
+            padding: 0;
+        }
+        .toolbox li {
+            margin-bottom: 10px;
+        }
+        .toolbox button {
+            width: 100%;
+            padding: 10px;
+            background: linear-gradient(135deg, #333, #444);
+            color: #e0e0e0;
+            border: 1px solid #00d4ff;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9em;
+        }
+        .toolbox button:hover {
+            background: linear-gradient(135deg, #00d4ff, #0099cc);
+            color: #0a0a0a;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 212, 255, 0.3);
+        }
+        .chat-container {
+            flex: 1;
+            background-color: #1a1a1a;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.1);
+            overflow: hidden;
+            position: relative;
+        }
+        .suggestions {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background-color: #1a1a1a;
+            border: 1px solid #00d4ff;
+            border-top: none;
+            border-radius: 0 0 5px 5px;
+            max-height: 200px;
+            overflow-y: auto;
+            z-index: 10;
+            display: none;
+        }
+        .suggestion-item {
+            padding: 10px;
+            cursor: pointer;
+            border-bottom: 1px solid #333;
+            transition: background 0.3s;
+        }
+        .suggestion-item:hover,
+        .suggestion-item.selected {
+            background: linear-gradient(135deg, #00d4ff, #0099cc);
+            color: #0a0a0a;
+        }
+        .input-section {
+            display: flex;
+            padding: 20px;
+            background-color: #0f0f0f;
+            border-bottom: 1px solid #333;
+            position: relative;
+        }
+        #userInput {
+            flex: 1;
+            padding: 15px;
+            border: 1px solid #00d4ff;
+            border-radius: 5px 0 0 5px;
+            background-color: #0a0a0a;
+            color: #e0e0e0;
+            font-size: 1em;
+            outline: none;
+        }
+        #userInput::placeholder {
+            color: #a0a0a0;
+        }
+        #searchBtn {
+            padding: 15px 25px;
+            background: linear-gradient(135deg, #00d4ff, #0099cc);
+            color: #0a0a0a;
+            border: none;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        #searchBtn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px #00d4ff;
+        }
+        #responseArea {
+            min-height: 400px;
+            padding: 20px;
+            background-color: #0f0f0f;
+            border: none;
+            border-radius: 0;
+            overflow-y: auto;
+            max-height: 600px;
+        }
+        .ai-response {
+            background-color: #16213e;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #00d4ff;
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .user-message {
+            background-color: #00d4ff20;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            text-align: right;
+            border-right: 4px solid #00d4ff;
+        }
+        .relevant-matches {
+            background-color: #1a1a2e;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            border-top: 1px solid #333;
+        }
+        .relevant-matches h3 {
+            color: #00d4ff;
+            margin-top: 0;
+        }
+        .match-item {
+            display: block;
+            padding: 8px;
+            background: #333;
+            margin: 5px 0;
+            border-radius: 4px;
+            text-decoration: none;
+            color: #e0e0e0;
+            transition: background 0.3s;
+        }
+        .match-item:hover {
+            background: #00d4ff;
+            color: #0a0a0a;
+        }
+        footer {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.7);
+            margin-top: 40px;
+            border-top: 2px solid #00d4ff;
+        }
+        footer p {
+            margin: 0;
+            color: #a0a0a0;
+            font-size: 0.9em;
+            font-style: italic;
+        }
+        .loading {
+            text-align: center;
+            color: #00d4ff;
+            font-style: italic;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-container {
+                flex-direction: column;
+                padding: 0 10px;
+            }
+            .sidebar {
+                width: 100%;
+                position: static;
+                transform: translateX(-100%);
+            }
+            .sidebar.visible {
+                transform: translateX(0);
+            }
+            .toolbox-toggle {
+                display: block;
+            }
+            h1 { font-size: 2em; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>MediGenisis® Powered by SomuAI™</h1>
+        <p class="subtitle">Advanced Medical Intelligence System | Comprehensive Disease & Medicine Database</p>
+        <button class="toolbox-toggle" onclick="toggleSidebar()">Toolbox</button>
+    </header>
+    <div class="main-container">
+        <aside class="sidebar" id="sidebar">
+            <h2>Quick Toolbox</h2>
+            <ul class="toolbox" id="toolboxUl">
+                <!-- Dynamically populated -->
+            </ul>
+            <h2 style="margin-top: 30px;">Features</h2>
+            <ul style="list-style: none; padding: 0;">
+                <li style="margin-bottom: 10px; color: #a0a0a0; font-size: 0.9em;">• Real-time Medicine Matching</li>
+                <li style="margin-bottom: 10px; color: #a0a0a0; font-size: 0.9em;">• Disease Symptom Analyzer</li>
+                <li style="margin-bottom: 10px; color: #a0a0a0; font-size: 0.9em;">• Dosage Calculator</li>
+                <li style="margin-bottom: 10px; color: #a0a0a0; font-size: 0.9em;">• Interaction Checker</li>
+                <li style="color: #a0a0a0; font-size: 0.9em;">• Evidence-Based Insights</li>
+            </ul>
+        </aside>
+        <section class="chat-container">
+            <div id="suggestions" class="suggestions"></div>
+            <div id="responseArea"></div>
+            <div class="input-section">
+                <input type="text" id="userInput" placeholder="Enter disease, symptom, or medicine query (e.g., 'Treatment for migraine')..." onkeypress="handleKeyPress(event)" oninput="showSuggestions(this.value)">
+                <button id="searchBtn" onclick="performSearch()">Analyze</button>
+            </div>
+        </section>
+    </div>
+    <footer>
+        <p>Created by Soumyajyoti Konar | Owner of Polypedia Tech &copy; 2025</p>
+    </footer>
+    <script>
+        // List of diseases and medicines for autocomplete and toolbox
+        const suggestionsList = [
+            'Abdominal aortic aneurysm', 'Achilles tendinopathy', 'Acne', 'Acute cholecystitis', 'Acute myeloid leukaemia',
+            'Acute pancreatitis', 'Acute respiratory infection (ARI)', 'Addison’s disease', 'Adenomyosis', 'Allergic rhinitis',
+            'Allergies', 'Alzheimer’s disease', 'Anal cancer', 'Anaphylaxis', 'Angina', 'Angioedema', 'Ankle sprain',
+            'Ankle avulsion fracture', 'Ankylosing spondylitis', 'Anorexia nervosa', 'Anxiety disorders in children and young people',
+            'Aplastic anaemia', 'Appendicitis', 'Arterial thrombosis', 'Arthritis', 'Asbestosis', 'Asthma', 'Ataxia',
+            'Atopic eczema', 'Atrial fibrillation', 'Attention deficit hyperactivity disorder (ADHD)', 'Autism', 'Back problems',
+            'Bacterial vaginosis', 'Becker muscular dystrophy', 'Benign prostate enlargement', 'Bile duct cancer (cholangiocarcinoma)',
+            'Binge eating disorder (BED)', 'Bipolar disorder', 'Bladder cancer', 'Blood poisoning (sepsis)', 'Bowel cancer',
+            'Bowel incontinence', 'Bowel polyps', 'Bow legs and knock knees in children and young people', 'Brain stem death',
+            'Brain tumours', 'Breast cancer (female)', 'Breast cancer (male)', 'Breathing problems in children', 'Breathlessness',
+            'Bronchiectasis', 'Bronchitis', 'Bulimia nervosa', 'Bunion (hallux valgus)', 'Cardiac arrest', 'Cardiovascular disease',
+            'Carpal tunnel syndrome', 'Catarrh', 'Cellulitis', 'Cerebral palsy', 'Cervical cancer', 'Cervical spondylosis',
+            'Chest and rib injury', 'Chest infection', 'Chickenpox', 'Chilblains', 'Chlamydia', 'Chronic fatigue syndrome',
+            'Chronic kidney disease', 'Chronic obstructive pulmonary disease (COPD)', 'Chronic pain', 'Chronic pancreatitis',
+            'Cirrhosis', 'Clavicle (collar bone) fracture', 'Clostridium difficile', 'Coeliac disease', 'Cold sore', 'Coma',
+            'Common cold', 'Complications of type 1 diabetes', 'Concussion', 'Congenital heart disease', 'Congenital muscular dystrophy (CMD)',
+            'Conjunctivitis', 'Constipation', 'Coronary heart disease', 'Coronavirus (COVID-19)', 'Coronavirus (COVID-19): Longer-term effects (long COVID)',
+            'Costochondritis', 'Cough', 'Crohn’s disease', 'Croup', 'Cystic fibrosis', 'Cystitis', 'Deafblindness', 'Deep vein thrombosis',
+            'Degenerative cervical myelopathy', 'Dehydration', 'Delirium', 'Dementia', 'Dementia with Lewy bodies', 'Dental abscess',
+            'Depression', 'Dermatitis herpetiformis', 'Diabetic foot issues', 'Diabetic ketoacidosis (DKA)', 'Diabetic retinopathy',
+            'Diarrhoea in adults', 'Diarrhoea in children and babies', 'Discoid eczema', 'Diverticular disease and diverticulitis',
+            'Dizziness (Lightheadedness)', 'Down’s syndrome', 'Dry mouth', 'Duchenne muscular dystrophy (DMD)', 'Dysphagia (swallowing problems)',
+            'Dystonia', 'Eating disorders', 'Earache', 'Early miscarriage', 'Earwax build-up', 'Ebola virus disease', 'Ectopic pregnancy',
+            'Elbow (radial head or neck) fracture', 'Edwards’ syndrome', 'Emery-Dreifuss muscular dystrophy', 'Endometriosis', 'Epilepsy',
+            'Erectile dysfunction (impotence)', 'Escherichia coli (E. coli) O157', 'Ewing sarcoma', 'Ewing sarcoma: Children', 'Excessive sweating (hyperhidrosis)',
+            'Eye cancer', 'Facioscapulohumeral muscular dystrophy (FSHD)', 'Febrile seizures', 'Feeling of something in your throat (Globus)',
+            'Fever in adults', 'Fever in children', 'Fibroids', 'Fibromyalgia', 'Flat feet in children and young people', 'Flu',
+            'Foetal alcohol syndrome', 'Food allergy', 'Food poisoning', 'Fragility fracture of the hip', 'Frozen shoulder',
+            'Functional neurological disorder (FND)', 'Fungal nail infection', 'Gallbladder cancer', 'Gallstones', 'Ganglion cyst',
+            // Medicines
+            'Atorvastatin', 'Levothyroxine', 'Metformin', 'Lisinopril', 'Amlodipine', 'Metoprolol', 'Albuterol', 'Omeprazole',
+            'Losartan', 'Gabapentin', 'Hydrocodone', 'Sertraline', 'Simvastatin', 'Hydrochlorothiazide', 'Furosemide',
+            'Pantoprazole', 'Escitalopram', 'Duloxetine', 'Ibuprofen', 'Famotidine', 'Insulin Glargine', 'Acetaminophen',
+            'Aspirin', 'Aciclovir', 'Alendronic acid', 'Allopurinol', 'Amitriptyline', 'Fluoxetine', 'Paroxetine',
+            'Citalopram', 'Venlafaxine', 'Clonazepam'
+        ];
+
+        function populateToolbox() {
+            const ul = document.getElementById('toolboxUl');
+            suggestionsList.forEach(item => {
+                const li = document.createElement('li');
+                const button = document.createElement('button');
+                // Check if it's a medicine or disease; adjust label
+                const label = item.includes(' ') && !['Common cold', 'COVID-19', 'Ebola virus disease'].includes(item) ? item + ' Management' : item + ' Info';
+                button.textContent = label;
+                button.onclick = () => quickSearch(item);
+                li.appendChild(button);
+                ul.appendChild(li);
+            });
+        }
+
+        function showSuggestions(input) {
+            const suggestionsDiv = document.getElementById('suggestions');
+            suggestionsDiv.innerHTML = '';
+            if (input.length === 0) {
+                suggestionsDiv.style.display = 'none';
+                return;
+            }
+            const filtered = suggestionsList.filter(s => s.toLowerCase().startsWith(input.toLowerCase())).slice(0, 5);
+            if (filtered.length > 0) {
+                filtered.forEach((suggestion, index) => {
+                    const item = document.createElement('div');
+                    item.className = 'suggestion-item';
+                    item.textContent = suggestion;
+                    item.onclick = () => selectSuggestion(suggestion);
+                    suggestionsDiv.appendChild(item);
+                });
+                suggestionsDiv.style.display = 'block';
+            } else {
+                suggestionsDiv.style.display = 'none';
+            }
+        }
+
+        function selectSuggestion(suggestion) {
+            document.getElementById('userInput').value = suggestion;
+            document.getElementById('suggestions').style.display = 'none';
+            performSearch();
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('hidden');
+            sidebar.classList.toggle('visible');
+        }
+
+        function performSearch() {
+            const input = document.getElementById('userInput').value.trim();
+            if (!input) return;
+            const responseArea = document.getElementById('responseArea');
+            const userDiv = document.createElement('div');
+            userDiv.className = 'user-message';
+            userDiv.textContent = input;
+            responseArea.appendChild(userDiv);
+            // Simulate loading
+            const loadingDiv = document.createElement('div');
+            loadingDiv.className = 'loading';
+            loadingDiv.textContent = 'MediGenisis is analyzing...';
+            responseArea.appendChild(loadingDiv);
+            // Simulate AI response after delay
+            setTimeout(() => {
+                responseArea.removeChild(loadingDiv);
+                const aiDiv = document.createElement('div');
+                aiDiv.className = 'ai-response';
+                aiDiv.innerHTML = `
+                    <strong>MediGenisis Analysis:</strong><br>
+                    Based on your query "${input}", here are tailored recommendations:<br><br>
+                    <ul style="margin: 10px 0; padding-left: 20px;">
+                        <li><strong>Primary Treatment:</strong> [Simulated Medicine: e.g., Ibuprofen for pain relief]</li>
+                        <li><strong>Dosage:</strong> 200-400mg every 4-6 hours (consult physician)</li>
+                        <li><strong>Alternatives:</strong> Acetaminophen or Naproxen</li>
+                        <li><strong>Warnings:</strong> Avoid if allergic; check interactions</li>
+                    </ul>
+                    <em>For accurate diagnosis, consult a healthcare professional.</em>
+                `;
+                responseArea.appendChild(aiDiv);
+                // Show relevant matches toolbox
+                showRelevantMatches(input);
+               
+                // Scroll to bottom
+                responseArea.scrollTop = responseArea.scrollHeight;
+                // Clear input
+                document.getElementById('userInput').value = '';
+                // Hide suggestions
+                document.getElementById('suggestions').style.display = 'none';
+            }, 1500);
+        }
+        function showRelevantMatches(query) {
+            // Simulated relevant matches based on query
+            const matches = [
+                { text: 'Migraine Treatments', query: 'Migraine' },
+                { text: 'Headache Remedies', query: 'Headache' },
+                { text: 'Pain Management', query: 'Pain' },
+                { text: 'Flu Protocols', query: 'Flu' },
+                { text: 'Viral Infections', query: 'Virus' }
+            ].filter(match => query.toLowerCase().includes(match.query.toLowerCase()));
+            if (matches.length > 0) {
+                const responseArea = document.getElementById('responseArea');
+                const matchesDiv = document.createElement('div');
+                matchesDiv.className = 'relevant-matches';
+                matchesDiv.innerHTML = `
+                    <h3>Relevant Quick Matches</h3>
+                    ${matches.map(match => `<a href="#" class="match-item" onclick="quickSearch('${match.query}')">${match.text}</a>`).join('')}
+                `;
+                responseArea.appendChild(matchesDiv);
+            }
+        }
+        function quickSearch(item) {
+            document.getElementById('userInput').value = item;
+            performSearch();
+        }
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                performSearch();
+            } else if (event.key === 'Escape') {
+                document.getElementById('suggestions').style.display = 'none';
+            } else if (event.key === 'ArrowDown') {
+                // Basic arrow key navigation for suggestions (optional enhancement)
+            }
+        }
+        // Initialize with welcome message and populate toolbox
+        window.onload = function() {
+            populateToolbox();
+            const responseArea = document.getElementById('responseArea');
+            const welcomeDiv = document.createElement('div');
+            welcomeDiv.className = 'ai-response';
+            welcomeDiv.innerHTML = `
+                <strong>Welcome to MediGenisis!</strong><br>
+                I am your advanced AI companion for medical insights. Ask about diseases, symptoms, or treatments for precise, evidence-based guidance.<br><br>
+                <em>Disclaimer: This is not a substitute for professional medical advice.</em>
+            `;
+            responseArea.appendChild(welcomeDiv);
+        };
+    </script>
+</body>
+</html>
